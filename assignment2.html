@@ -1,0 +1,116 @@
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>과제 2</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    section {
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      max-width: 500px;
+      padding: 12px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    .output {
+      margin-top: 10px;
+      padding: 15px;
+      background-color: #f4f4f4;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>과제 2, 자바스크립트 이벤트 핸들러 실습</h1>
+
+  <section>
+    <h2>1, 클릭 이벤트 테스트</h2>
+    <button id="clickButton">클릭하세요</button>
+    <div id="clickResult" class="output">버튼을 누르면 결과가 여기에 표시됩니다</div>
+  </section>
+
+  <section>
+    <h2>2, 실시간 입력 감지</h2>
+    <input type="text" id="liveInput" placeholder="여기에 타이핑 해보세요">
+    <div id="liveResult" class="output">입력한 내용이 여기에 실시간으로 표시됩니다</div>
+  </section>
+
+  <section>
+    <h2>3, 폼 제출 이벤트</h2>
+    <form id="userForm">
+      <input type="text" id="name" placeholder="이름">
+      <input type="email" id="email" placeholder="이메일">
+      <button type="submit">데이터 제출</button>
+    </form>
+    <div id="formResult" class="output">제출 결과가 여기에 표시됩니다</div>
+  </section>
+
+  <script>
+    const clickButton = document.getElementById('clickButton');
+    const clickResult = document.getElementById('clickResult');
+    const liveInput = document.getElementById('liveInput');
+    const liveResult = document.getElementById('liveResult');
+    const userForm = document.getElementById('userForm');
+    const formResult = document.getElementById('formResult');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+
+    clickButton.addEventListener('click', function () {
+      clickResult.textContent = '버튼 클릭 이벤트가 실행되었습니다';
+      console.log('클릭 이벤트 발생');
+    });
+
+    liveInput.addEventListener('input', function () {
+      liveResult.textContent = '현재 입력값, ' + liveInput.value;
+      console.log('실시간 입력값,', liveInput.value);
+    });
+
+    userForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const nameValue = nameInput.value;
+      const emailValue = emailInput.value;
+
+      if (nameValue === '' || emailValue === '') {
+        formResult.textContent = '이름과 이메일을 모두 입력하세요';
+        return;
+      }
+
+      formResult.innerHTML = '이름, ' + nameValue + '<br>이메일, ' + emailValue;
+      console.log('폼 제출 데이터,', {
+        name: nameValue,
+        email: emailValue
+      });
+    });
+  </script>
+
+</body>
+</html>
